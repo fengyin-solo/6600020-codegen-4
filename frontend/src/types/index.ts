@@ -26,3 +26,23 @@ export interface Alarm {
   timestamp: number
   acknowledged: boolean
 }
+
+export interface MissedAlarm {
+  id: string
+  deviceId: string
+  registerName: string
+  message: string
+  level: 'info' | 'warning' | 'critical'
+  expectedTimestamp: number
+}
+
+export interface OfflineTrace {
+  id: string
+  deviceId: string
+  deviceName: string
+  offlineTime: number
+  recoverTime: number | null
+  durationSeconds: number | null
+  missedAlarms: MissedAlarm[]
+  isRecovered: boolean
+}
